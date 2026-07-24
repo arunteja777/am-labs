@@ -42,14 +42,11 @@ function BeforeAfter() {
         fill
         className="object-cover"
       />
-      <div className="absolute inset-0 overflow-hidden" style={{ width: `${pos}%` }}>
-        <Image
-          src="/showcase/portrait.png"
-          alt="Original photo"
-          fill
-          className="object-cover"
-          style={{ maxWidth: "none", width: `${ref.current?.offsetWidth ?? 600}px` }}
-        />
+      <div
+        className="absolute inset-0"
+        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+      >
+        <Image src="/showcase/portrait.png" alt="Original photo" fill className="object-cover" />
         <span className="glass absolute bottom-3 left-3 rounded-full px-3 py-1 text-xs font-medium">
           Before
         </span>
